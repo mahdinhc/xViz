@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.18)
+project(xviz LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -O3 -fno-exceptions -fno-rtti")
+add_library(xviz SHARED engine.cpp)
+find_library(log-lib log)
+target_link_libraries(xviz GLESv3 ${log-lib})
